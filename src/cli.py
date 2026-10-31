@@ -13,7 +13,7 @@ def cmd_import_pdf(args):
     adv = import_pdf(args.pdf, adventure_id=args.id)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(adv.to_dict(), indent=2))
+    out.write_text(json.dumps(adv.to_dict(), indent=2), encoding="utf-8")
     print(f"Wrote {out}")
 
 

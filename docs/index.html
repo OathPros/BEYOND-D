@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BEYOND-D — Your Adventures, Beyond</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  </script>
+</head>
+<body>
+  <header id="topbar">
+    <a class="brand" href="#/library">BEYOND<span>-D</span></a>
+    <nav>
+      <a href="#/library">Library</a>
+      <span id="profile-chip" class="chip hidden"></span>
+    </nav>
+  </header>
+
+  <!-- Profile setup -->
+  <section id="view-profile" class="view hidden">
+    <div class="card center-card">
+      <h1>Welcome, adventurer</h1>
+      <p>Create a local profile to begin. Everything stays in your browser.</p>
+      <form id="profile-form">
+        <input id="profile-name" type="text" placeholder="Your adventurer name" maxlength="40" required />
+        <button type="submit" class="btn primary">Begin the Journey</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Library -->
+  <section id="view-library" class="view hidden">
+    <div class="library-head">
+      <h1 id="library-greeting">Your Adventures</h1>
+      <div class="library-actions">
+        <button id="btn-import-json" class="btn">Import JSON</button>
+        <input id="file-json" type="file" accept=".json,application/json" class="hidden" />
+      </div>
+    </div>
+
+    <div id="dropzone" class="dropzone">
+      <p><strong>Drop a PDF here</strong> or</p>
+      <button id="btn-pick-pdf" class="btn primary">Choose a PDF</button>
+      <input id="file-pdf" type="file" accept=".pdf,application/pdf" class="hidden" />
+      <p class="hint">Your PDF is parsed entirely in your browser. Nothing is uploaded.</p>
+    </div>
+
+    <div id="import-status" class="hidden"></div>
+    <div id="adventure-list" class="adventure-grid"></div>
+  </section>
+
+  <!-- Reader -->
+  <section id="view-reader" class="view hidden">
+    <div class="reader-layout">
+      <aside id="reader-nav"></aside>
+      <main id="reader-main"></main>
+    </div>
+  </section>
+
+  <script src="js/slugify.js"></script>
+  <script src="js/ingest.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@ def _link_entities(text: str, entities: dict) -> str:
 
 
 def build_site(adventure_json_path: str, out_dir: str):
-    data = json.loads(Path(adventure_json_path).read_text())
+    data = json.loads(Path(adventure_json_path).read_text(encoding="utf-8"))
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
 
@@ -72,4 +72,4 @@ def build_site(adventure_json_path: str, out_dir: str):
 </body>
 </html>
 """
-    (out / "index.html").write_text(html)
+    (out / "index.html").write_text(html, encoding="utf-8")

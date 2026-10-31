@@ -2,6 +2,23 @@
 
 Turn a D&D adventure PDF into a navigable, auto-linked web experience inspired by D&D Beyond.
 
+## Web app (GitHub Pages)
+
+A fully client-side web app lives in `docs/` — open it, create a local profile, drop in an adventure PDF, and read it in a D&D-Beyond-style reader. Everything is stored in your browser (localStorage); nothing is uploaded.
+
+Features: multiple adventures, export/import as JSON, auto-linked entities, chapter navigation.
+
+Serve locally to try it:
+
+```bash
+python -m http.server 8000 --directory docs
+# open http://localhost:8000
+```
+
+To publish: repo **Settings → Pages → Deploy from a branch → `main` / `/docs`**. The app uses relative paths, so it works under the project Pages URL (`https://<user>.github.io/BEYOND-D/`).
+
+## CLI (original)
+
 ## Quick start
 
 ```bash
